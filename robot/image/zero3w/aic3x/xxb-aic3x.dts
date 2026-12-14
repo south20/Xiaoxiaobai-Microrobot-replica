@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/dts-v1/;
+/plugin/;
+
+/* AIC3X reference circuit. Y1 is local, GPIO pin 13 must not drive MCLK. */
+&i2s3_2ch {
+    pinctrl-names = "default";
+    pinctrl-0 = <&i2s3m0_sclk &i2s3m0_lrck &i2s3m0_sdo &i2s3m0_sdi>;
+    status = "okay";
+};
+
+&i2c3 {
+    #address-cells = <1>;
+    #size-cells = <0>;
+    status = "okay";
+    aic3xcodec: codec@18 {
+        compatible = "ti,tlv320aic3104";
+        reg = <0x18>;
+        #sound-dai-cells = <0>;
+        AVDD-supply = <&vcc_3v3>;
+        DRVDD-supply = <&vcc_3v3>;
+        IOVDD-supply = <&vcc_3v3>;
+        DVDD-supply = <&aic3xreg>;
+    };
+};
+
+&{/} {
+    aic3xreg: regulator-aic3x {
+        compatible = "regulator-fixed";
+        regulator-name = "AIC3X-1V8";
+        regulator-min-microvolt = <1800000>;
+        regulator-max-microvolt = <1800000>;
+        regulator-always-on;
+        vin-supply = <&vcc_3v3>;
+    };
+    aic3xosc: clock-aic3x {
+        compatible = "fixed-clock";
+        #clock-cells = <0>;
+        clock-frequency = <12000000>;
+        clock-output-names = "AIC3X-Y1";
+    };
+    sound-aic3x {
+        compatible = "simple-audio-card";
+        simple-audio-card,name = "XXBAIC3X";
+        simple-audio-card,format = "i2s";
+        simple-audio-card,bitclock-master = <&aic3xcpu>;
+        simple-audio-card,frame-master = <&aic3xcpu>;
+        aic3xcpu: simple-audio-card,cpu {
+            sound-dai = <&i2s3_2ch>;
+            system-clock-frequency = <12288000>;
+            system-clock-direction-out;
+        };
+        simple-audio-card,codec {
+            sound-dai = <&aic3xcodec>;
+            clocks = <&aic3xosc>;
+        };
+    };
+};

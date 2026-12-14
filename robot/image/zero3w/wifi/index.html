@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小小白 · Wi-Fi 配置</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f0;color:#152d28;font:16px/1.55 system-ui,sans-serif;padding:5vh 16px}main{margin:auto;max-width:475px;background:white;padding:clamp(22px,6vw,38px);border:1px solid #d7e3db;border-radius:26px;box-shadow:0 14px 60px #1749330c}header{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:700}small{margin-left:auto;color:#116752;background:#e7f7ef;border-radius:16px;padding:5px 12px;font-size:12px}h1{font-size:26px;line-height:1.35;margin:26px 0 6px}p,summary{font-size:14px;color:#536760;margin:0}label{display:block;font-weight:600;margin:19px 0 7px;font-size:15px}input,button{font:inherit;color:inherit}input:not([type=checkbox]){width:100%;background:#f6f9f7;border:1px solid #cbdad1;border-radius:12px;padding:13px 14px}input:focus-visible,button:focus-visible{outline:3px solid #2d967e}input[type=checkbox]{accent-color:#126e59}button{cursor:pointer;border:0;background:#116752;color:white;font-weight:bold;border-radius:12px;width:100%;padding:14px;margin:16px 0 12px}button:disabled{opacity:.65}section{position:relative}#password{padding-right:76px}#show{position:absolute;right:5px;top:5px;margin:0;padding:10px;width:62px;background:transparent;color:#146652;font-size:14px}details{margin-top:15px}summary{cursor:pointer}details label{font-size:14px;margin:9px 0;font-weight:400}aside:not(:empty){color:#933f12;background:#fff3e3;border-radius:12px;padding:12px;font-size:14px;margin-top:18px}footer{font-size:13px;color:#60736a}svg{display:block}
+</style>
+<main>
+<header>
+<svg width="48" height="40" viewBox="0 0 48 40" aria-hidden="true"><rect y="4" width="48" height="33" rx="14" fill="#122e28"/><path stroke="#99efbf" stroke-width="4" stroke-linecap="round" d="M15 16v4m18-4v4"/><path d="M20 25q4 4 8 0" stroke="#99efbf" stroke-linecap="round" stroke-width="2" fill="none"/></svg>
+小小白<small>本地配网</small>
+</header>
+<h1>连接家里的 Wi-Fi</h1>
+<p>选择或输入网络名称。建议用 2.4 GHz 的个人网络。</p>
+<aside role="alert">@NOTICE@</aside>
+<form method="post" action="/join" autocomplete="off">
+<input type="hidden" name="token" value="@TOKEN@">
+<label for="ssid">Wi-Fi 名称</label>
+<input list="networks" id="ssid" name="ssid" placeholder="输入或选择 Wi-Fi" required maxlength="32" autocapitalize="off" spellcheck="false">
+<datalist id="networks">@OPTIONS@</datalist>
+<label for="password">Wi-Fi 密码</label>
+<section><input type="password" id="password" name="password" required minlength="8" maxlength="63" autocomplete="new-password" placeholder="输入家里的 Wi-Fi 密码"><button id="show" type="button" hidden>显示</button></section>
+<details><summary>隐藏网络和 WPA3 设置</summary>
+<label><input type="checkbox" name="hidden"> 这是隐藏网络</label>
+<label><input type="checkbox" name="sae"> 路由器只使用 WPA3 个人版</label></details>
+<button type="submit" id="connect">连接 Wi-Fi</button>
+<footer>提交后热点会断开。请让 Mac 也连回这个 Wi-Fi，然后打开 radxa-zero3.local:8000。连接失败时，小小白会重新开放热点。</footer>
+</form>
+</main>
+<script src="/ui.js"></script>
+</html>

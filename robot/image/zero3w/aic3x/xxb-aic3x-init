@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+modprobe snd-soc-xxb-aic3x
+modprobe snd-soc-simple-card
+i=0
+while ! amixer -c XXBAIC3X controls >/dev/null 2>&1; do
+    i=$((i+1))
+    if [ "$i" -ge 40 ]; then
+        echo "XXBAIC3X not registered. Inspect /proc/asound/cards and I2C 3-0018." >&2
+        exit 1
+    fi
+    sleep .25
+done
+control() {
+    amixer -q -c XXBAIC3X cset "name=$1" "$2"
+}
+control 'Line Playback Switch' off,off
+control 'Right Line Mixer DACR1 Switch' on
+control 'Line Playback Volume' 0,0
+control 'Line DAC Playback Volume' 0,118
+# -12 dB digital attenuation initially. No left-channel speaker on AIC3X.
+control 'PCM Playback Volume' 0,103
+control 'Line Playback Switch' off,on

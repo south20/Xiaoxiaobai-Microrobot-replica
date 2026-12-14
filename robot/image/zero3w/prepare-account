@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+# Radxa's vendor first-boot service creates the interactive account.
+for i in $(seq 180); do
+    if id radxa >/dev/null 2>&1 && test -d /home/radxa; then break; fi
+    sleep 1
+done
+id radxa >/dev/null
+usermod -aG dialout,i2c,input,bluetooth radxa
+chown -R radxa:radxa /opt/xiaoxiaobai
+if [ ! -e /home/radxa/xiaoxiaobai ]; then
+    ln -s /opt/xiaoxiaobai /home/radxa/xiaoxiaobai
+fi
+touch /var/lib/xiaoxiaobai-account-ready

@@ -1,0 +1,14 @@
+ahrs==0.4.0
+bleak==3.1.0
+dbus-fast==5.2.0
+docutils==0.23.1
+flatbuffers==25.12.19
+numpy==2.5.5
+onnxruntime==1.32.0
+packaging==26.4
+pillow==13.0.0
+protobuf==7.37.0
+pyserial==3.5
+pyyaml==6.0.4
+smbus3==0.5.5
+websockets==17.4

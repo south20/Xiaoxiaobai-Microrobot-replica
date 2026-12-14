@@ -1,0 +1,10 @@
+[Unit]
+Description=Optional AIC3X right line output
+After=systemd-modules-load.service alsa-restore.service alsa-state.service
+ConditionPathExists=/etc/xiaoxiaobai-aic3x-audio
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/xxb-aic3x-init
+RemainAfterExit=yes
+TimeoutStartSec=20

@@ -1,0 +1,21 @@
+[Unit]
+Description=Xiaoxiaobai offline Wi-Fi setup
+Wants=NetworkManager.service
+After=NetworkManager.service rsetup.service
+StartLimitIntervalSec=0
+ConditionPathExists=/etc/xiaoxiaobai-ap.key
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -B -u /usr/local/lib/xxb-wifi/portal.py
+Restart=on-failure
+RestartSec=8
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+LimitCORE=0
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
