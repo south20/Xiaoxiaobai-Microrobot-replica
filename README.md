@@ -1,6 +1,6 @@
 # 小小白 Xiaoxiaobai · 低成本复刻项目
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](README.en.md) · **[3D 打印盘](hardware/mechanical/打印盘/)** · [下载完整 3MF](https://raw.githubusercontent.com/south20/Xiaoxiaobai-Microrobot-replica/main/hardware/mechanical/%E6%89%93%E5%8D%B0%E7%9B%98/HD1910-full.3mf)
 
 ## 01　小小白介绍和低成本复刻
 
@@ -55,7 +55,7 @@
 ### 已完成
 
 - [x] 搭建实体原型，点亮头部屏幕并显示表情。
-- [x] 整理 28 个 STL、6 盘 3MF，适配 HD1910 舵机，记录 20 轴单轴采样和踝髋联动结果。
+- [x] 将 HD1910 全身试装件汇总为一份 3MF，共 9 盘、92 个对象，已通过 Bambu Studio 全盘切片。
 - [x] 完成躯干分电部分的首版设计。
 - [x] 编译 XIAO USB 头部固件，通过 6 项离线回归测试，运行网页控制台模拟模式。
 - [x] 联合验证分电板与胸部外壳，检查插拔空间、线束、压降和温升。
@@ -84,7 +84,7 @@
 | 手臂 | 肩俯仰、肩横滚、肘 | 16、17、18 | 13、14、15 | 6 |
 | 头部 | 偏航 19、俯仰 20 | — | — | 2 |
 
-打印可从 [6 盘 3MF](hardware/mechanical/打印盘/) 开始。替换单件时查找 [STL](hardware/mechanical/STL/)，未改动的附件从[原始打印工程](hardware/mechanical/reference/upstream.3mf)中提取。试装前查看[单轴接触记录](hardware/validation/单轴剩余接触.csv)和[踝髋联动结果](hardware/validation/踝髋联动复核.csv)。
+打开[完整 3D 打印盘](hardware/mechanical/打印盘/)，第 3 盘是 V2 双肩，第 4 盘包含后撑加长、短柱、双侧开口胸壳，第 5 盘包含 ST7789 无柱面板。另提供 [24 个单件 STL](hardware/mechanical/STL/) 和[试装基线接触记录](hardware/validation/trial-20261215.csv)。肩部和面板改版后需重新核对间隙。
 
 ### 电路与头部
 

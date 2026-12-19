@@ -12,6 +12,6 @@ Quantities are per robot. Pending costs are unknown, not zero. Wait for tested m
 | Head and camera | XIAO ESP32S3 Sense | 1 set | Camera and microphone included |
 | Display | ST7789 | 1 | Check flex cable, opening and firmware pins |
 | Chest PCB | IMU, servo bus and power distribution | 1 | Fabricated. Files will follow assembly and testing. |
-| Printed parts | Six modified plates plus unchanged original parts | 1 set | Include filament, supports and reprints |
+| Printed parts | [Nine-plate project](hardware/mechanical/打印盘/), select optional parts as needed | 1 set | Include filament, supports and reprints |
 | Power, protection and wiring | Select after load tests and interface verification | TBD | Electrical validation pending |
 | Horns, fasteners, wheels and fittings | Check hardware supplied with the servos | TBD | Confirm during assembly |

@@ -1,6 +1,6 @@
 # Xiaoxiaobai · A Low-Cost Desktop Humanoid Replica
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · **[3D Print Plates](hardware/mechanical/打印盘/)** · [Download full 3MF](https://raw.githubusercontent.com/south20/Xiaoxiaobai-Microrobot-replica/main/hardware/mechanical/%E6%89%93%E5%8D%B0%E7%9B%98/HD1910-full.3mf)
 
 ## 01　Meet Xiaoxiaobai
 
@@ -55,7 +55,7 @@ Once an A733 board is selected, we will compare control-loop timing, communicati
 ### Completed
 
 - [x] Assembled the physical prototype and displayed expressions on the head screen.
-- [x] Prepared 28 STL files and six 3MF plates for the HD1910. Recorded individual joint sweeps for all 20 axes and combined ankle and hip checks.
+- [x] Combined the HD1910 build into one 3MF with 9 plates and 92 objects. All plates sliced successfully in Bambu Studio.
 - [x] Designed the first power distribution layout.
 - [x] Checked connector clearance, cable routing, voltage drop and temperature rise with the chest enclosure.
 - [x] Prepared the custom IMU board schematic, PCB and parts list, and fabricated the first prototype boards.
@@ -84,7 +84,7 @@ Left and right refer to the robot’s own sides. Hip IDs cross between sides. Ch
 | Arm | Shoulder pitch, shoulder roll, elbow | 16, 17, 18 | 13, 14, 15 | 6 |
 | Head | Yaw 19, pitch 20 | — | — | 2 |
 
-Start with the [six 3MF plates](hardware/mechanical/打印盘/). Use the [individual STL files](hardware/mechanical/STL/) for replacements and the [original print project](hardware/mechanical/reference/upstream.3mf) for unchanged parts. Review the [single-axis contacts](hardware/validation/单轴剩余接触.csv) and [combined ankle and hip checks](hardware/validation/踝髋联动复核.csv) before fitting parts.
+Open the [complete 9-plate project](hardware/mechanical/打印盘/) in Bambu Studio. It includes the V2 shoulder mounts, revised short-post chest with openings on both sides and the V2 ST7789 panel. [Individual STL files](hardware/mechanical/STL/) cover the 24 modified parts. Check [baseline clearance data](hardware/validation/trial-20261215.csv) and verify the revised parts on your own build.
 
 ### Chest and head
 
